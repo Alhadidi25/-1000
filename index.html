@@ -1,1403 +1,254 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" class="dark">
+<html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>تحدي الـ 1000 عدة الأسبوعي | 1000 Reps Challenge</title>
-    
-    <!-- Google Fonts: Cairo for crisp Arabic typography -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-
-    <!-- Canvas Confetti for celebrations -->
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Cairo', 'sans-serif'],
-                    },
-                    colors: {
-                        slate: {
-                            850: '#151e2e',
-                            900: '#0f172a',
-                            950: '#090d16',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-
-    <style>
-        /* Custom Scrollbar & Mobile Optimizations */
-        body {
-            font-family: 'Cairo', sans-serif;
-            background-color: #090d16;
-            color: #f8fafc;
-            -webkit-tap-highlight-color: transparent;
-            overflow-x: hidden;
-        }
-
-        /* Prevent iOS Safari auto-zoom on input focus (16px minimum) */
-        input, select, textarea {
-            font-size: 16px !important;
-        }
-
-        /* Circular Progress Animation */
-        .progress-ring__circle {
-            transition: stroke-dashoffset 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-            transform: rotate(-90deg);
-            transform-origin: 50% 50%;
-        }
-
-        /* Subtle glassmorphism */
-        .glass-card {
-            background: rgba(21, 30, 46, 0.78);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        /* Custom number input arrows removal */
-        input[type=number]::-webkit-inner-spin-button, 
-        input[type=number]::-webkit-outer-spin-button { 
-            -webkit-appearance: none; 
-            margin: 0; 
-        }
-        input[type=number] {
-            -moz-appearance: textfield;
-        }
-
-        /* Button press effect */
-        .btn-press:active {
-            transform: scale(0.96);
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>روتيني الأسبوعي</title>
+<meta name="claude:search" content="متتبع روتين أسبوعي بالعربي. تدخل بياناتك وهدفك ثم تضيف مهامك وتعدلها، مثل الصلاة والإنجليزي والتمارين وشرب الماء باللتر، وتسجل إنجازك كل يوم وترى نسبة الإنجاز والمستوى وأفضل أسبوع. يشبه تطبيقات تتبع العادات.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f4;--sf:#fff;--sf2:#e6ebf0;--ln:#d5dce3;--tx:#14202b;--mu:#5d6c7a;--ac:#0f7b6c;--ac2:#c47a14;--rd:#c8405a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1217;--sf:#151c24;--sf2:#1d2731;--ln:#26323e;--tx:#e8eef3;--mu:#8fa0af;--ac:#3cc4b0;--ac2:#f0b155;--rd:#f0708a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1217;--sf:#151c24;--sf2:#1d2731;--ln:#26323e;--tx:#e8eef3;--mu:#8fa0af;--ac:#3cc4b0;--ac2:#f0b155;--rd:#f0708a;color-scheme:dark}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'Cairo',system-ui,sans-serif;line-height:1.6;min-height:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.wrap{max-width:760px;margin:0 auto;padding:14px 14px 60px}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:16px;margin-bottom:12px}
+.row{display:flex;align-items:center;gap:10px}.sp{justify-content:space-between}.mu{color:var(--mu);font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border-radius:12px;background:var(--sf2);border:1px solid var(--ln);font-weight:600;font-size:14px}
+.btn:active{transform:scale(.97)}.btn.pr{background:var(--ac);color:#fff;border-color:var(--ac)}:root[data-theme="dark"] .btn.pr{color:#06201b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn.pr{color:#06201b}}
+.btn[disabled]{opacity:.4;pointer-events:none}.ib{width:38px;height:38px;padding:0}
+input,select{font:inherit;font-size:16px;width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--ln);background:var(--bg);color:var(--tx)}
+label{display:block;font-size:13px;color:var(--mu);margin:10px 0 4px}
+h1,h2,h3{margin:0}h1{font-size:20px;font-weight:800}h2{font-size:17px;font-weight:800}h3{font-size:15px;font-weight:700}
+.hero{display:flex;gap:18px;align-items:center}
+.ring{position:relative;width:132px;height:132px;flex:none}.ring svg{width:100%;height:100%;transform:rotate(90deg) scaleX(-1)}
+.ring b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:30px;font-weight:800;line-height:1.1}
+.ring b small{font-size:12px;font-weight:600;color:var(--mu)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:12px}
+.day{border:1px solid var(--ln);background:var(--sf);border-radius:14px;padding:8px 2px 6px;text-align:center;font-size:12px;position:relative}
+.day.on{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac) inset}.day.today span{color:var(--ac2);font-weight:800}
+.day .bar{height:34px;margin:6px 8px 0;background:var(--sf2);border-radius:6px;position:relative;overflow:hidden}
+.day .bar i{position:absolute;inset:auto 0 0 0;background:var(--ac);display:block}
+.day small{display:block;margin-top:3px;color:var(--mu);font-size:11px}
+.task{display:flex;gap:12px;align-items:flex-start}
+.tic{width:42px;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;color:#fff;flex:none}
+.track{height:8px;background:var(--sf2);border-radius:8px;overflow:hidden;margin:8px 0}.track i{display:block;height:100%;border-radius:8px;transition:width .4s}
+.chk{width:34px;height:34px;border-radius:11px;border:2px solid var(--ln);display:flex;align-items:center;justify-content:center;color:transparent}
+.chk.on{color:#fff;border-color:transparent}
+.ctl{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px}.ctl input{width:84px;padding:7px 10px}
+.pill{padding:2px 10px;border-radius:99px;background:var(--sf2);font-size:12px;font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:var(--sf2);border-radius:14px;padding:10px;text-align:center}.stat b{display:block;font-size:20px;font-weight:800}
+.modal{position:fixed;inset:0;background:rgba(5,10,15,.6);z-index:50;display:none;align-items:flex-end;justify-content:center;padding:0}
+.modal.show{display:flex}.sheet{background:var(--sf);width:100%;max-width:560px;max-height:92%;overflow:auto;border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px))}
+.pick{display:flex;flex-wrap:wrap;gap:8px}.pick button{width:42px;height:42px;border-radius:12px;border:2px solid var(--ln);display:flex;align-items:center;justify-content:center}
+.pick button.on{border-color:var(--ac);background:var(--sf2)}.sw{width:34px!important;height:34px!important;border-radius:50%!important}.sw.on{box-shadow:0 0 0 3px var(--sf),0 0 0 5px var(--tx)}
+.seg{display:flex;gap:6px}.seg button{flex:1;padding:9px;border-radius:12px;border:1px solid var(--ln);font-weight:600;font-size:14px}.seg button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.hist{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--ln)}.hist:first-of-type{border-top:0}
+#toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 18px;border-radius:14px;font-weight:600;font-size:14px;z-index:60;opacity:0;pointer-events:none;transition:opacity .25s}
+#toast.show{opacity:1}
+.ob{min-height:80vh;display:flex;flex-direction:column;justify-content:center}
+.banner{border-color:var(--ac2);background:var(--sf)}
+textarea{font:inherit;font-size:13px;width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);resize:vertical}
+.bd{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:600;text-align:center;padding:10px 4px;border-radius:14px;background:var(--sf2);opacity:.45}.bd.on{opacity:1}.bi{width:40px;height:40px;border-radius:50%;background:var(--ln);display:flex;align-items:center;justify-content:center}.bd.on .bi{background:var(--ac2);color:#fff}
+@media (max-width:420px){.hero{flex-direction:column;text-align:center}.grid3 .stat b{font-size:17px}.wrap{padding-inline:10px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
 </head>
-<body class="min-h-screen pb-12 selection:bg-emerald-500 selection:text-white">
-
-    <!-- Top Navigation / Header -->
-    <header class="sticky top-0 z-30 glass-card border-b border-slate-800/80 px-4 py-3">
-        <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center shadow-lg shadow-emerald-500/20 shrink-0">
-                    <i data-lucide="flame" class="w-6 h-6 text-slate-950 fill-slate-950"></i>
-                </div>
-                <div>
-                    <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white leading-tight">تحدي الـ 1000 عدة</h1>
-                    <p class="text-[11px] sm:text-xs text-slate-400">7 أيام • 3 تمارين • ماء 3300 مل/يوم</p>
-                </div>
-            </div>
-
-            <div class="flex items-center gap-1.5 sm:gap-2">
-                <button onclick="undoLastAction()" id="undoBtn" disabled class="btn-press flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 disabled:opacity-40 disabled:pointer-events-none text-slate-200 text-xs sm:text-sm font-semibold border border-slate-700/60 transition">
-                    <i data-lucide="undo-2" class="w-4 h-4 text-amber-400"></i>
-                    <span class="hidden sm:inline">تراجع</span>
-                </button>
-                <button onclick="openResetModal()" class="btn-press flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 text-xs sm:text-sm font-semibold border border-rose-500/20 transition">
-                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
-                    <span>أسبوع جديد</span>
-                </button>
-            </div>
-        </div>
-    </header>
-
-    <!-- Main Container -->
-    <main class="max-w-5xl mx-auto px-4 pt-5 space-y-6">
-
-        <!-- Toast Notification Container -->
-        <div id="toastContainer" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 w-11/12 max-w-sm pointer-events-none"></div>
-
-        <!-- Backup & Restore Card (Anti-Loss System for CodePen & Cross-Device) -->
-        <section class="glass-card rounded-3xl p-4 sm:p-5 border border-amber-500/25 shadow-lg relative overflow-hidden">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <div class="flex items-start sm:items-center gap-3">
-                    <div class="w-10 h-10 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
-                        <i data-lucide="shield-check" class="w-5 h-5 text-amber-400"></i>
-                    </div>
-                    <div>
-                        <div class="flex flex-wrap items-center gap-2">
-                            <h2 class="text-sm sm:text-base font-extrabold text-white">حفظ واستعادة التقدم (حماية CodePen)</h2>
-                            <span id="storageStatusBadge" class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/25 font-bold">
-                                حفظ مزدوج نشط
-                            </span>
-                        </div>
-                        <p class="text-xs text-slate-400 mt-0.5">يُحفظ تلقائياً في الجلسة، وانسخ الكود أو صدّر ملفاً قبل إغلاق CodePen لضمان عدم الضياع.</p>
-                    </div>
-                </div>
-
-                <!-- 4 Backup/Restore Action Buttons -->
-                <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 shrink-0">
-                    <button onclick="copyBackupCode()" class="btn-press flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/30 text-xs font-bold transition">
-                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                        <span>نسخ كود التقدم</span>
-                    </button>
-                    <button onclick="openRestoreModal()" class="btn-press flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold transition">
-                        <i data-lucide="clipboard-paste" class="w-3.5 h-3.5 text-emerald-400"></i>
-                        <span>استعادة من كود</span>
-                    </button>
-                    <button onclick="exportBackupFile()" class="btn-press flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold transition">
-                        <i data-lucide="download" class="w-3.5 h-3.5 text-sky-400"></i>
-                        <span>تصدير ملف</span>
-                    </button>
-                    <button onclick="triggerImportFile()" class="btn-press flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold transition">
-                        <i data-lucide="upload" class="w-3.5 h-3.5 text-purple-400"></i>
-                        <span>استيراد ملف</span>
-                    </button>
-                    <input type="file" id="importJsonFileInput" accept=".json,application/json" class="hidden" onchange="handleImportFile(event)">
-                </div>
-            </div>
-        </section>
-
-        <!-- Hero Dashboard: Overall Progress & Countdown -->
-        <section class="glass-card rounded-3xl p-5 sm:p-7 shadow-2xl relative overflow-hidden">
-            <!-- Decorative background glow -->
-            <div class="absolute -top-24 -left-24 w-56 h-56 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
-            <div class="absolute -bottom-24 -right-24 w-56 h-56 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
-
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center relative z-10">
-                
-                <!-- Circular Progress -->
-                <div class="md:col-span-4 flex flex-col items-center justify-center">
-                    <div class="relative w-40 h-40 sm:w-44 sm:h-44 flex items-center justify-center">
-                        <svg class="w-full h-full" viewBox="0 0 120 120">
-                            <!-- Background Circle -->
-                            <circle class="text-slate-800" stroke-width="10" stroke="currentColor" fill="transparent" r="50" cx="60" cy="60"/>
-                            <!-- Progress Circle -->
-                            <circle id="overallProgressCircle" class="progress-ring__circle text-emerald-400" stroke-width="10" stroke-dasharray="314.159" stroke-dashoffset="314.159" stroke-linecap="round" stroke="currentColor" fill="transparent" r="50" cx="60" cy="60"/>
-                        </svg>
-                        <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
-                            <span id="overallPercentage" class="text-3xl sm:text-4xl font-black text-white">0%</span>
-                            <span class="text-xs text-slate-400 font-medium mt-0.5">الإنجاز الكلي</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Stats & Countdown -->
-                <div class="md:col-span-8 space-y-4">
-                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-4">
-                        <div>
-                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/20 mb-1.5">
-                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                                التحدي نشط الآن
-                            </span>
-                            <h2 class="text-xl sm:text-2xl font-bold text-white">ملخص الأسبوع الحالي</h2>
-                        </div>
-                        
-                        <!-- Days Countdown Pill -->
-                        <div class="bg-slate-900/90 border border-slate-700/70 rounded-2xl px-4 py-2.5 text-center">
-                            <div class="text-xs text-slate-400">الوقت المتبقي</div>
-                            <div id="daysRemainingText" class="text-base sm:text-lg font-extrabold text-amber-400 mt-0.5">7 أيام متبقية</div>
-                        </div>
-                    </div>
-
-                    <!-- 3 Mini KPI Boxes -->
-                    <div class="grid grid-cols-3 gap-2.5 sm:gap-4">
-                        <div class="bg-slate-900/70 rounded-2xl p-3 sm:p-4 border border-slate-800/80">
-                            <div class="text-xs text-slate-400 mb-1">إجمالي المنجز</div>
-                            <div class="text-lg sm:text-2xl font-black text-white"><span id="totalDoneAll">0</span> <span class="text-xs font-normal text-slate-500">/ 3000</span></div>
-                        </div>
-                        <div class="bg-slate-900/70 rounded-2xl p-3 sm:p-4 border border-slate-800/80">
-                            <div class="text-xs text-slate-400 mb-1">المتبقي للهدف</div>
-                            <div id="totalRemainingAll" class="text-lg sm:text-2xl font-black text-rose-400">3000</div>
-                        </div>
-                        <div class="bg-slate-900/70 rounded-2xl p-3 sm:p-4 border border-slate-800/80">
-                            <div class="text-xs text-slate-400 mb-1">المطلوب يومياً</div>
-                            <div class="text-lg sm:text-2xl font-black text-sky-400"><span id="dailyTargetAll">429</span> <span class="text-xs font-normal text-slate-500">عدة</span></div>
-                        </div>
-                    </div>
-
-                    <!-- Start Date & Day Selector Info -->
-                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 pt-1">
-                        <div class="flex items-center gap-1.5">
-                            <i data-lucide="calendar" class="w-4 h-4 text-slate-500"></i>
-                            <span>بداية الأسبوع: <strong id="startDateDisplay" class="text-slate-200">--/--/----</strong></span>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <span>تسجيل في:</span>
-                            <select id="activeDaySelect" onchange="changeSelectedDay(this.value)" class="bg-slate-800 text-white font-bold rounded-lg px-2.5 py-1 border border-slate-700 focus:outline-none focus:border-emerald-500">
-                                <option value="0">اليوم 1</option>
-                                <option value="1">اليوم 2</option>
-                                <option value="2">اليوم 3</option>
-                                <option value="3">اليوم 4</option>
-                                <option value="4">اليوم 5</option>
-                                <option value="5">اليوم 6</option>
-                                <option value="6">اليوم 7</option>
-                            </select>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Exercises Cards Grid -->
-        <section class="grid grid-cols-1 lg:grid-cols-3 gap-5" id="exercisesContainer">
-            <!-- Cards injected via JS -->
-        </section>
-
-        <!-- Daily 3300ml Water Intake Tracker Card -->
-        <section id="waterTrackerSection" class="glass-card rounded-3xl p-5 sm:p-6 border border-cyan-500/25 shadow-xl relative overflow-hidden">
-            <div class="absolute -top-20 -right-20 w-48 h-48 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
-
-            <div class="relative z-10 space-y-5">
-                <!-- Header Row -->
-                <div class="flex flex-wrap items-center justify-between gap-3">
-                    <div class="flex items-center gap-3">
-                        <div class="w-11 h-11 rounded-2xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center shrink-0">
-                            <i data-lucide="droplets" class="w-6 h-6 text-cyan-400"></i>
-                        </div>
-                        <div>
-                            <h3 class="text-lg sm:text-xl font-extrabold text-white flex flex-wrap items-center gap-2">
-                                متتبع الماء اليومي (3300 مل)
-                                <span id="waterGoalBadge" class="hidden text-xs px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/30 font-bold">
-                                    اكتمل هدف اليوم ✓
-                                </span>
-                            </h3>
-                            <p class="text-xs text-slate-400">يتجدد تلقائياً عند منتصف الليل • تاريخ اليوم: <span id="waterDateLabel" class="text-cyan-300 font-semibold">--/--/----</span></p>
-                        </div>
-                    </div>
-
-                    <button onclick="undoWaterAction()" id="undoWaterBtn" disabled class="btn-press flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 disabled:opacity-40 disabled:pointer-events-none text-cyan-200 text-xs sm:text-sm font-semibold border border-slate-700/70 transition">
-                        <i data-lucide="undo-2" class="w-4 h-4 text-cyan-400"></i>
-                        <span>تراجع عن آخر ماء</span>
-                    </button>
-                </div>
-
-                <!-- Water Progress & Stats -->
-                <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-                    <div class="md:col-span-7 space-y-2">
-                        <div class="flex items-baseline justify-between text-sm">
-                            <span class="text-slate-300 font-semibold">نسبة شرب الماء اليوم</span>
-                            <span id="waterPercentageText" class="text-xl font-black text-cyan-400">0%</span>
-                        </div>
-                        <div class="w-full h-4 bg-slate-900 rounded-full overflow-hidden p-0.5 border border-slate-800">
-                            <div id="waterProgressBar" class="h-full bg-gradient-to-r from-cyan-500 to-sky-400 rounded-full transition-all duration-500" style="width: 0%"></div>
-                        </div>
-                        <div class="flex items-center justify-between text-xs text-slate-400 pt-0.5">
-                            <span>الهدف اليومي: <strong class="text-slate-200">3300 مل</strong></span>
-                            <span>إجمالي الأسبوع: <strong id="waterWeeklyTotal" class="text-cyan-300">0 مل</strong></span>
-                        </div>
-                    </div>
-
-                    <div class="md:col-span-5 grid grid-cols-2 gap-3">
-                        <div class="bg-slate-900/75 rounded-2xl p-3.5 border border-slate-800/80 text-center">
-                            <div class="text-xs text-slate-400 mb-1">تم شربه اليوم</div>
-                            <div class="text-lg sm:text-xl font-black text-cyan-400"><span id="waterConsumedToday">0</span> <span class="text-xs font-normal text-slate-400">مل</span></div>
-                        </div>
-                        <div class="bg-slate-900/75 rounded-2xl p-3.5 border border-slate-800/80 text-center">
-                            <div class="text-xs text-slate-400 mb-1">المتبقي اليوم</div>
-                            <div class="text-lg sm:text-xl font-black text-sky-300"><span id="waterRemainingToday">3300</span> <span class="text-xs font-normal text-slate-400">مل</span></div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Quick Add & Custom Water Controls -->
-                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 pt-1">
-                    <div class="sm:col-span-7 grid grid-cols-3 gap-2">
-                        <button onclick="addWater(200)" class="btn-press py-2.5 px-3 rounded-xl font-extrabold text-sm bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/30 transition">
-                            +200 مل
-                        </button>
-                        <button onclick="addWater(330)" class="btn-press py-2.5 px-3 rounded-xl font-extrabold text-sm bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/30 transition">
-                            +330 مل
-                        </button>
-                        <button onclick="addWater(500)" class="btn-press py-2.5 px-3 rounded-xl font-extrabold text-sm bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/30 transition">
-                            +500 مل
-                        </button>
-                    </div>
-
-                    <div class="sm:col-span-5 flex items-center gap-2">
-                        <input
-                            type="number"
-                            id="customWaterInput"
-                            placeholder="كمية مخصصة (مل)..."
-                            min="1"
-                            max="5000"
-                            onkeydown="if(event.key === 'Enter') handleCustomWaterAdd()"
-                            class="w-full bg-slate-900/90 border border-slate-700/80 focus:border-cyan-400 rounded-xl px-3 py-2.5 text-white placeholder-slate-500 focus:outline-none"
-                        >
-                        <button onclick="handleCustomWaterAdd()" class="btn-press shrink-0 px-4 py-2.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-200 font-bold text-sm border border-cyan-400/30 transition flex items-center gap-1">
-                            <i data-lucide="plus" class="w-4 h-4"></i>
-                            <span>إضافة</span>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Weekly 7-Day Breakdown Table -->
-        <section class="glass-card rounded-3xl p-5 sm:p-6 shadow-xl">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                <div class="flex items-center gap-2">
-                    <i data-lucide="bar-chart-3" class="w-5 h-5 text-emerald-400"></i>
-                    <h3 class="text-lg font-bold text-white">جدول الإنجاز اليومي (7 أيام)</h3>
-                </div>
-                <span class="text-xs text-slate-400">الهدف اليومي المقترح: ~143 لكل تمرين + 3300 مل ماء</span>
-            </div>
-
-            <div class="overflow-x-auto pb-2">
-                <table class="w-full text-right border-collapse min-w-[620px]">
-                    <thead>
-                        <tr class="border-b border-slate-800 text-xs text-slate-400">
-                            <th class="py-3 px-3 font-semibold">اليوم</th>
-                            <th class="py-3 px-3 font-semibold text-emerald-400">بوش أب</th>
-                            <th class="py-3 px-3 font-semibold text-sky-400">بول أب</th>
-                            <th class="py-3 px-3 font-semibold text-purple-400">بايسبس</th>
-                            <th class="py-3 px-3 font-semibold text-white">مجموع العدات</th>
-                            <th class="py-3 px-3 font-semibold text-cyan-400">الماء (مل)</th>
-                        </tr>
-                    </thead>
-                    <tbody id="weeklyTableBody" class="divide-y divide-slate-800/60 text-sm">
-                        <!-- Rows populated by JS -->
-                    </tbody>
-                </table>
-            </div>
-        </section>
-
-        <!-- Activity Log Section (Combined Exercises & Water) -->
-        <section class="glass-card rounded-3xl p-5 sm:p-6 shadow-xl">
-            <div class="flex items-center justify-between mb-4">
-                <div class="flex items-center gap-2">
-                    <i data-lucide="history" class="w-5 h-5 text-amber-400"></i>
-                    <h3 class="text-lg font-bold text-white">سجل الجلسات والماء الأخير</h3>
-                </div>
-                <span id="logCountBadge" class="text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full font-semibold">0 إدخالات</span>
-            </div>
-
-            <div id="activityLogList" class="space-y-2.5 max-h-80 overflow-y-auto pr-1">
-                <!-- Log items populated by JS -->
-            </div>
-        </section>
-
-        <!-- Footer Attribution -->
-        <footer class="pt-2 pb-4 text-center">
-            <p class="text-xs sm:text-sm text-slate-400 font-semibold">
-                تم انشاء هذا الموقع بواسطة محمد الحديدي 2026
-            </p>
-        </footer>
-
-    </main>
-
-    <!-- Custom Reset Confirmation Modal -->
-    <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
-        <div class="glass-card border border-slate-700 rounded-3xl max-w-md w-full p-6 shadow-2xl transform transition-all">
-            <div class="w-12 h-12 rounded-2xl bg-rose-500/15 text-rose-400 flex items-center justify-center mb-4">
-                <i data-lucide="alert-triangle" class="w-6 h-6"></i>
-            </div>
-            <h3 class="text-xl font-bold text-white mb-2">بدء تحدي أسبوع جديد؟</h3>
-            <p class="text-sm text-slate-300 leading-relaxed mb-6">
-                سيؤدي هذا الإجراء إلى تصفير عدادات التمارين الأسبوعية، وبدء عداد 7 أيام جديد اعتباراً من اليوم. هل أنت متأكد؟
-            </p>
-            <div class="flex items-center gap-3">
-                <button onclick="confirmResetWeek()" class="btn-press flex-1 py-3 px-4 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm transition">
-                    نعم، ابدأ أسبوعاً جديداً
-                </button>
-                <button onclick="closeResetModal()" class="btn-press flex-1 py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-sm transition">
-                    إلغاء
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Restore From Code Modal -->
-    <div id="restoreModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
-        <div class="glass-card border border-slate-700 rounded-3xl max-w-md w-full p-6 shadow-2xl transform transition-all">
-            <div class="flex items-center justify-between mb-3">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-10 h-10 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center">
-                        <i data-lucide="clipboard-paste" class="w-5 h-5"></i>
-                    </div>
-                    <h3 class="text-lg font-bold text-white">استعادة التقدم من كود</h3>
-                </div>
-                <button onclick="closeRestoreModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-            <p class="text-xs text-slate-300 leading-relaxed mb-3">
-                الصق كود التقدم الذي نسخته سابقاً في المربع أدناه ثم اضغط على <strong>استعادة البيانات</strong>:
-            </p>
-            <textarea
-                id="restoreCodeTextarea"
-                rows="4"
-                dir="ltr"
-                placeholder="الصق كود النسخة الاحتياطية هنا..."
-                class="w-full bg-slate-950/90 border border-slate-700 focus:border-emerald-500 rounded-2xl p-3 text-slate-200 placeholder-slate-600 focus:outline-none mb-4 font-mono text-xs"
-            ></textarea>
-            <div class="flex items-center gap-3">
-                <button onclick="applyRestoreFromCode()" class="btn-press flex-1 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition">
-                    استعادة البيانات الآن
-                </button>
-                <button onclick="closeRestoreModal()" class="btn-press py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-sm transition">
-                    إلغاء
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- JavaScript Application Logic -->
-    <script>
-        // --- Configuration & Constants ---
-        const GOAL_PER_EXERCISE = 1000;
-        const DAILY_WATER_GOAL_ML = 3300;
-        const TOTAL_DAYS = 7;
-        const STORAGE_KEY = 'workout_1000_challenge_v2';
-        const WINDOW_NAME_PREFIX = 'W1000_BACKUP::';
-
-        const EXERCISES_META = [
-            {
-                id: 'pushups',
-                name: 'بوش أب',
-                enName: 'Push-ups',
-                icon: 'dumbbell',
-                color: 'emerald',
-                bgGradient: 'from-emerald-500/20 to-teal-500/5',
-                borderClass: 'border-emerald-500/30',
-                barClass: 'bg-emerald-500',
-                textClass: 'text-emerald-400',
-                btnClass: 'bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border-emerald-500/30'
-            },
-            {
-                id: 'pullups',
-                name: 'بول أب (عقلة)',
-                enName: 'Pull-ups',
-                icon: 'arrow-up-circle',
-                color: 'sky',
-                bgGradient: 'from-sky-500/20 to-blue-500/5',
-                borderClass: 'border-sky-500/30',
-                barClass: 'bg-sky-500',
-                textClass: 'text-sky-400',
-                btnClass: 'bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border-sky-500/30'
-            },
-            {
-                id: 'biceps',
-                name: 'تمرين الباي',
-                enName: 'Bicep Curls',
-                icon: 'biceps-flexed',
-                color: 'purple',
-                bgGradient: 'from-purple-500/20 to-fuchsia-500/5',
-                borderClass: 'border-purple-500/30',
-                barClass: 'bg-purple-500',
-                textClass: 'text-purple-400',
-                btnClass: 'bg-purple-500/15 hover:bg-purple-500/25 text-purple-300 border-purple-500/30'
-            }
-        ];
-
-        function getLocalDateKey(dateObj = new Date()) {
-            const y = dateObj.getFullYear();
-            const m = String(dateObj.getMonth() + 1).padStart(2, '0');
-            const d = String(dateObj.getDate()).padStart(2, '0');
-            return `${y}-${m}-${d}`;
-        }
-
-        function createDefaultState() {
-            return {
-                startDate: new Date().toISOString(),
-                selectedDayIndex: 0,
-                logs: [], // { id, exerciseId, reps, dayIndex, timestamp }
-                water: {
-                    activeDateKey: getLocalDateKey(),
-                    todayMl: 0,
-                    history: [], // { id, ml, dateKey, dayIndex, timestamp }
-                    celebratedToday: false
-                },
-                celebrated: {
-                    pushups: false,
-                    pullups: false,
-                    biceps: false,
-                    all: false
-                }
-            };
-        }
-
-        let appState = createDefaultState();
-
-        // --- Dual Persistence Engine (localStorage + window.name for CodePen) ---
-        function saveState() {
-            const serialized = JSON.stringify(appState);
-            let savedToLocal = false;
-
-            try {
-                localStorage.setItem(STORAGE_KEY, serialized);
-                savedToLocal = true;
-            } catch (e) {
-                // localStorage might be blocked in sandboxed iframes
-            }
-
-            try {
-                window.name = WINDOW_NAME_PREFIX + serialized;
-            } catch (e) {
-                console.warn('window.name persistence unavailable:', e);
-            }
-
-            updateStorageBadge(savedToLocal);
-        }
-
-        function loadState() {
-            let loadedData = null;
-
-            // 1. Try localStorage first
-            try {
-                const rawLocal = localStorage.getItem(STORAGE_KEY);
-                if (rawLocal) {
-                    loadedData = JSON.parse(rawLocal);
-                }
-            } catch (e) {
-                // Ignore if blocked
-            }
-
-            // 2. Fallback to window.name (survives CodePen reloads in same tab)
-            if (!loadedData) {
-                try {
-                    if (typeof window.name === 'string' && window.name.startsWith(WINDOW_NAME_PREFIX)) {
-                        const rawWin = window.name.slice(WINDOW_NAME_PREFIX.length);
-                        loadedData = JSON.parse(rawWin);
-                    }
-                } catch (e) {
-                    console.error('Error parsing window.name state:', e);
-                }
-            }
-
-            if (loadedData && typeof loadedData === 'object') {
-                appState = normalizeState(loadedData);
-            } else {
-                appState = createDefaultState();
-            }
-
-            saveState();
-        }
-
-        function normalizeState(raw) {
-            const def = createDefaultState();
-            return {
-                startDate: raw.startDate || def.startDate,
-                selectedDayIndex: typeof raw.selectedDayIndex === 'number' ? raw.selectedDayIndex : 0,
-                logs: Array.isArray(raw.logs) ? raw.logs : [],
-                water: {
-                    activeDateKey: raw.water?.activeDateKey || getLocalDateKey(),
-                    todayMl: typeof raw.water?.todayMl === 'number' ? raw.water.todayMl : 0,
-                    history: Array.isArray(raw.water?.history) ? raw.water.history : [],
-                    celebratedToday: Boolean(raw.water?.celebratedToday)
-                },
-                celebrated: {
-                    pushups: Boolean(raw.celebrated?.pushups),
-                    pullups: Boolean(raw.celebrated?.pullups),
-                    biceps: Boolean(raw.celebrated?.biceps),
-                    all: Boolean(raw.celebrated?.all)
-                }
-            };
-        }
-
-        function updateStorageBadge(hasLocal) {
-            const badge = document.getElementById('storageStatusBadge');
-            if (!badge) return;
-            if (hasLocal) {
-                badge.textContent = 'حفظ مزدوج نشط';
-                badge.className = 'text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/25 font-bold';
-            } else {
-                badge.textContent = 'وضع CodePen (حفظ الجلسة)';
-                badge.className = 'text-[11px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/25 font-bold';
-            }
-        }
-
-        // --- Backup & Restore Tools (Base64 Code & JSON File) ---
-        function encodeBackupCode(stateObj) {
-            const jsonStr = JSON.stringify({ v: 2, data: stateObj });
-            // UTF-8 safe Base64 encoding
-            const utf8Bytes = new TextEncoder().encode(jsonStr);
-            let binary = '';
-            for (let i = 0; i < utf8Bytes.length; i++) {
-                binary += String.fromCharCode(utf8Bytes[i]);
-            }
-            return 'W1000_' + btoa(binary);
-        }
-
-        function decodeBackupCode(codeStr) {
-            const cleaned = codeStr.trim();
-            if (!cleaned) throw new Error('الكود فارغ');
-
-            let parsedObj;
-            if (cleaned.startsWith('{')) {
-                parsedObj = JSON.parse(cleaned);
-            } else {
-                const base64Part = cleaned.startsWith('W1000_') ? cleaned.slice(6) : cleaned;
-                const binary = atob(base64Part);
-                const bytes = new Uint8Array(binary.length);
-                for (let i = 0; i < binary.length; i++) {
-                    bytes[i] = binary.charCodeAt(i);
-                }
-                const jsonStr = new TextDecoder().decode(bytes);
-                parsedObj = JSON.parse(jsonStr);
-            }
-
-            const statePayload = parsedObj.data ? parsedObj.data : parsedObj;
-            if (!statePayload || (!Array.isArray(statePayload.logs) && !statePayload.water)) {
-                throw new Error('بنية بيانات غير صالحة');
-            }
-            return normalizeState(statePayload);
-        }
-
-        function copyBackupCode() {
-            try {
-                const code = encodeBackupCode(appState);
-                copyTextFallbackSafe(code);
-                showToast('تم نسخ كود التقدم للحافظة بنجاح! احتفظ به في الملاحظات 📋', 'success');
-            } catch (e) {
-                console.error(e);
-                showToast('تعذر إنشاء كود النسخ الاحتياطي', 'error');
-            }
-        }
-
-        function copyTextFallbackSafe(text) {
-            const tempArea = document.createElement('textarea');
-            tempArea.value = text;
-            tempArea.setAttribute('readonly', '');
-            tempArea.style.position = 'fixed';
-            tempArea.style.top = '-9999px';
-            document.body.appendChild(tempArea);
-            tempArea.select();
-            tempArea.setSelectionRange(0, 99999);
-            document.execCommand('copy');
-            document.body.removeChild(tempArea);
-        }
-
-        function openRestoreModal() {
-            const modal = document.getElementById('restoreModal');
-            const textarea = document.getElementById('restoreCodeTextarea');
-            textarea.value = '';
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            setTimeout(() => textarea.focus(), 100);
-        }
-
-        function closeRestoreModal() {
-            const modal = document.getElementById('restoreModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function applyRestoreFromCode() {
-            const rawCode = document.getElementById('restoreCodeTextarea').value;
-            try {
-                const restored = decodeBackupCode(rawCode);
-                appState = restored;
-                ensureWaterDayCurrent(false);
-                saveState();
-                document.getElementById('activeDaySelect').value = String(appState.selectedDayIndex);
-                renderAll();
-                closeRestoreModal();
-                showToast('تمت استعادة جميع بياناتك وتقدمك بنجاح! 🎉', 'celebrate');
-            } catch (e) {
-                showToast('الكود غير صحيح أو ناقص، تأكد من لصق الكود كاملاً', 'error');
-            }
-        }
-
-        function exportBackupFile() {
-            try {
-                const exportPayload = {
-                    app: '1000-Reps-Challenge',
-                    exportedAt: new Date().toISOString(),
-                    data: appState
-                };
-                const blob = new Blob([JSON.stringify(exportPayload, null, 2)], { type: 'application/json' });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = `challenge-1000-backup-${getLocalDateKey()}.json`;
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                URL.revokeObjectURL(url);
-                showToast('تم تحميل ملف النسخة الاحتياطية (.json) 📥', 'success');
-            } catch (e) {
-                showToast('حدث خطأ أثناء تصدير الملف', 'error');
-            }
-        }
-
-        function triggerImportFile() {
-            const fileInput = document.getElementById('importJsonFileInput');
-            fileInput.value = '';
-            fileInput.click();
-        }
-
-        function handleImportFile(event) {
-            const file = event.target.files && event.target.files[0];
-            if (!file) return;
-
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                try {
-                    const parsed = JSON.parse(e.target.result);
-                    const statePayload = parsed.data ? parsed.data : parsed;
-                    if (!statePayload || (!Array.isArray(statePayload.logs) && !statePayload.water)) {
-                        throw new Error('ملف غير صالح');
-                    }
-                    appState = normalizeState(statePayload);
-                    ensureWaterDayCurrent(false);
-                    saveState();
-                    document.getElementById('activeDaySelect').value = String(appState.selectedDayIndex);
-                    renderAll();
-                    showToast('تم استيراد الملف واستعادة التقدم بنجاح! 🎉', 'celebrate');
-                } catch (err) {
-                    showToast('ملف النسخة الاحتياطية غير صالح أو تالف', 'error');
-                }
-            };
-            reader.readAsText(file);
-        }
-
-        // --- Daily Water Midnight Reset Logic ---
-        function ensureWaterDayCurrent(showResetNotice = false) {
-            const todayKey = getLocalDateKey();
-            if (appState.water.activeDateKey !== todayKey) {
-                appState.water.activeDateKey = todayKey;
-                appState.water.todayMl = 0;
-                appState.water.celebratedToday = false;
-                saveState();
-                if (showResetNotice) {
-                    showToast('بدأ يوم جديد — تم تصفير عداد الماء اليومي (3300 مل) 💧', 'info');
-                }
-                return true;
-            }
-            return false;
-        }
-
-        function startWaterMidnightWatcher() {
-            // Check every 60 seconds for midnight rollover
-            setInterval(() => {
-                if (ensureWaterDayCurrent(true)) {
-                    renderAll();
-                }
-            }, 60000);
-        }
-
-        // --- Initialization ---
-        function initApp() {
-            loadState();
-            ensureWaterDayCurrent(false);
-            autoDetectCurrentDay();
-            renderAll();
-            startWaterMidnightWatcher();
-            lucide.createIcons();
-        }
-
-        function getChallengeTimeInfo() {
-            const start = new Date(appState.startDate);
-            start.setHours(0, 0, 0, 0);
-            const now = new Date();
-            now.setHours(0, 0, 0, 0);
-            
-            const diffTime = now.getTime() - start.getTime();
-            const elapsedDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
-            
-            const currentDayIdx = Math.min(Math.max(elapsedDays, 0), 6);
-            const remainingDays = Math.max(TOTAL_DAYS - elapsedDays, 1);
-            const actualRemainingDays = Math.max(TOTAL_DAYS - elapsedDays, 0);
-
-            return {
-                startDateFormatted: new Date(appState.startDate).toLocaleDateString('ar-SA', { year: 'numeric', month: 'short', day: 'numeric' }),
-                currentDayIdx,
-                remainingDaysForMath: remainingDays,
-                actualRemainingDays
-            };
-        }
-
-        function autoDetectCurrentDay() {
-            const info = getChallengeTimeInfo();
-            if (appState.logs.length === 0 && appState.water.history.length === 0) {
-                appState.selectedDayIndex = info.currentDayIdx;
-            }
-            document.getElementById('activeDaySelect').value = String(appState.selectedDayIndex);
-        }
-
-        function changeSelectedDay(val) {
-            appState.selectedDayIndex = parseInt(val, 10);
-            saveState();
-            renderWeeklyTable();
-            showToast(`تم تحديد اليوم ${appState.selectedDayIndex + 1} للتسجيل`, 'info');
-        }
-
-        // --- Exercise Actions ---
-        function addReps(exerciseId, count) {
-            const reps = parseInt(count, 10);
-            if (isNaN(reps) || reps <= 0) {
-                showToast('الرجاء إدخال عدد صحيح أكبر من الصفر', 'error');
-                return;
-            }
-            if (reps > 1000) {
-                showToast('الحد الأقصى للإضافة الواحدة هو 1000 عدة', 'error');
-                return;
-            }
-
-            const prevTotals = getTotalsByExercise();
-
-            const newEntry = {
-                id: Date.now().toString() + Math.random().toString(36).substring(2, 6),
-                exerciseId,
-                reps,
-                dayIndex: appState.selectedDayIndex,
-                timestamp: new Date().toISOString()
-            };
-
-            appState.logs.unshift(newEntry);
-            saveState();
-            renderAll();
-
-            const exMeta = EXERCISES_META.find(e => e.id === exerciseId);
-            showToast(`تمت إضافة +${reps} عدة لـ ${exMeta.name} 💪`, 'success');
-
-            checkCelebrations(prevTotals);
-        }
-
-        function handleCustomAdd(exerciseId) {
-            const input = document.getElementById(`custom-input-${exerciseId}`);
-            if (!input) return;
-            const val = parseInt(input.value, 10);
-            if (!val || val <= 0) {
-                showToast('أدخل عدد العدات أولاً', 'error');
-                input.focus();
-                return;
-            }
-            addReps(exerciseId, val);
-            input.value = '';
-        }
-
-        function undoExerciseAction(exerciseId) {
-            const idx = appState.logs.findIndex(l => l.exerciseId === exerciseId);
-            if (idx === -1) return;
-            deleteLogEntry(appState.logs[idx].id);
-        }
-
-        function deleteLogEntry(logId) {
-            const index = appState.logs.findIndex(l => l.id === logId);
-            if (index !== -1) {
-                const removed = appState.logs.splice(index, 1)[0];
-                const totals = getTotalsByExercise();
-                if (totals[removed.exerciseId] < GOAL_PER_EXERCISE) {
-                    appState.celebrated[removed.exerciseId] = false;
-                    appState.celebrated.all = false;
-                }
-                saveState();
-                renderAll();
-                showToast('تم حذف التمرين وتحديث العداد', 'info');
-            }
-        }
-
-        function deleteWaterEntry(waterId) {
-            ensureWaterDayCurrent(false);
-            const idx = appState.water.history.findIndex(w => w.id === waterId);
-            if (idx !== -1) {
-                const removed = appState.water.history.splice(idx, 1)[0];
-                if (removed.dateKey === appState.water.activeDateKey) {
-                    appState.water.todayMl = Math.max(0, (appState.water.todayMl || 0) - removed.ml);
-                    if (appState.water.todayMl < DAILY_WATER_GOAL_ML) {
-                        appState.water.celebratedToday = false;
-                    }
-                }
-                saveState();
-                renderAll();
-                showToast('تم حذف سجل الماء وتحديث العداد', 'info');
-            }
-        }
-
-        function undoLastAction() {
-            // Undo whichever entry (exercise or water) was recorded most recently
-            const lastEx = appState.logs[0];
-            const lastWater = appState.water.history[0];
-
-            if (!lastEx && !lastWater) return;
-
-            if (lastEx && (!lastWater || new Date(lastEx.timestamp) >= new Date(lastWater.timestamp))) {
-                deleteLogEntry(lastEx.id);
-            } else if (lastWater) {
-                deleteWaterEntry(lastWater.id);
-            }
-        }
-
-        // --- Reset Modal Controls ---
-        function openResetModal() {
-            const modal = document.getElementById('resetModal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeResetModal() {
-            const modal = document.getElementById('resetModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function confirmResetWeek() {
-            const currentWater = appState.water;
-            appState = {
-                startDate: new Date().toISOString(),
-                selectedDayIndex: 0,
-                logs: [],
-                water: currentWater,
-                celebrated: { pushups: false, pullups: false, biceps: false, all: false }
-            };
-            saveState();
-            document.getElementById('activeDaySelect').value = "0";
-            renderAll();
-            closeResetModal();
-            showToast('تم بدء أسبوع تحدي جديد! بالتوفيق يا بطل 🔥', 'success');
-        }
-
-        // --- Water Tracker Actions ---
-        function addWater(amountMl) {
-            ensureWaterDayCurrent(false);
-            const ml = parseInt(amountMl, 10);
-            if (isNaN(ml) || ml <= 0) {
-                showToast('الرجاء إدخال كمية ماء صحيحة بالملليلتر', 'error');
-                return;
-            }
-            if (ml > 5000) {
-                showToast('الحد الأقصى للإضافة الواحدة هو 5000 مل', 'error');
-                return;
-            }
-
-            const prevMl = appState.water.todayMl || 0;
-            const entry = {
-                id: 'w_' + Date.now().toString() + Math.random().toString(36).substring(2, 6),
-                ml,
-                dateKey: getLocalDateKey(),
-                dayIndex: appState.selectedDayIndex,
-                timestamp: new Date().toISOString()
-            };
-
-            appState.water.history.unshift(entry);
-            appState.water.todayMl = prevMl + ml;
-
-            let reachedGoalNow = false;
-            if (prevMl < DAILY_WATER_GOAL_ML && appState.water.todayMl >= DAILY_WATER_GOAL_ML && !appState.water.celebratedToday) {
-                appState.water.celebratedToday = true;
-                reachedGoalNow = true;
-            }
-
-            saveState();
-            renderAll();
-
-            if (reachedGoalNow) {
-                showToast('💧 رائع! أتممت هدف شرب 3300 مل من الماء اليوم!', 'celebrate');
-                triggerConfetti(false);
-            } else {
-                showToast(`تمت إضافة +${ml} مل ماء 💧`, 'success');
-            }
-        }
-
-        function handleCustomWaterAdd() {
-            const input = document.getElementById('customWaterInput');
-            if (!input) return;
-            const val = parseInt(input.value, 10);
-            if (!val || val <= 0) {
-                showToast('أدخل كمية الماء بالمل أولاً', 'error');
-                input.focus();
-                return;
-            }
-            addWater(val);
-            input.value = '';
-        }
-
-        function undoWaterAction() {
-            ensureWaterDayCurrent(false);
-            if (!appState.water.history || appState.water.history.length === 0) return;
-            deleteWaterEntry(appState.water.history[0].id);
-        }
-
-        function renderWaterTracker() {
-            ensureWaterDayCurrent(false);
-            const todayMl = appState.water.todayMl || 0;
-            const remainingMl = Math.max(DAILY_WATER_GOAL_ML - todayMl, 0);
-            const pct = Math.min(Math.round((todayMl / DAILY_WATER_GOAL_ML) * 100), 100);
-            const weeklyMl = (appState.water.history || []).reduce((sum, item) => sum + (item.ml || 0), 0);
-
-            document.getElementById('waterDateLabel').textContent = new Date().toLocaleDateString('ar-SA', {
-                year: 'numeric',
-                month: 'short',
-                day: 'numeric'
-            });
-            document.getElementById('waterPercentageText').textContent = `${pct}%`;
-            document.getElementById('waterProgressBar').style.width = `${pct}%`;
-            document.getElementById('waterConsumedToday').textContent = todayMl.toLocaleString('en-US');
-            document.getElementById('waterRemainingToday').textContent = remainingMl.toLocaleString('en-US');
-            document.getElementById('waterWeeklyTotal').textContent = `${weeklyMl.toLocaleString('en-US')} مل`;
-
-            const badge = document.getElementById('waterGoalBadge');
-            if (todayMl >= DAILY_WATER_GOAL_ML) {
-                badge.classList.remove('hidden');
-            } else {
-                badge.classList.add('hidden');
-            }
-
-            document.getElementById('undoWaterBtn').disabled = appState.water.history.length === 0;
-        }
-
-        // --- Data Aggregation ---
-        function getTotalsByExercise() {
-            const totals = { pushups: 0, pullups: 0, biceps: 0 };
-            for (const log of appState.logs) {
-                if (totals[log.exerciseId] !== undefined) {
-                    totals[log.exerciseId] += log.reps;
-                }
-            }
-            return totals;
-        }
-
-        function getDailyMatrix() {
-            const matrix = Array.from({ length: 7 }, () => ({
-                pushups: 0,
-                pullups: 0,
-                biceps: 0,
-                total: 0,
-                waterMl: 0
-            }));
-
-            for (const log of appState.logs) {
-                const d = log.dayIndex >= 0 && log.dayIndex < 7 ? log.dayIndex : 0;
-                if (matrix[d][log.exerciseId] !== undefined) {
-                    matrix[d][log.exerciseId] += log.reps;
-                    matrix[d].total += log.reps;
-                }
-            }
-
-            for (const w of appState.water.history) {
-                const d = typeof w.dayIndex === 'number' && w.dayIndex >= 0 && w.dayIndex < 7
-                    ? w.dayIndex
-                    : appState.selectedDayIndex;
-                matrix[d].waterMl += (w.ml || 0);
-            }
-
-            return matrix;
-        }
-
-        // --- Celebrations ---
-        function checkCelebrations(prevTotals) {
-            const currentTotals = getTotalsByExercise();
-            let newlyCompletedAny = false;
-
-            for (const ex of EXERCISES_META) {
-                if (prevTotals[ex.id] < GOAL_PER_EXERCISE && currentTotals[ex.id] >= GOAL_PER_EXERCISE && !appState.celebrated[ex.id]) {
-                    appState.celebrated[ex.id] = true;
-                    newlyCompletedAny = true;
-                    showToast(`🎉 أسطورة! أكملت 1000 عدة في تمرين ${ex.name}!`, 'celebrate');
-                }
-            }
-
-            const allDone = currentTotals.pushups >= 1000 && currentTotals.pullups >= 1000 && currentTotals.biceps >= 1000;
-            if (allDone && !appState.celebrated.all) {
-                appState.celebrated.all = true;
-                newlyCompletedAny = true;
-                showToast('🏆 إنجاز تاريخي! أنهيت تحدي الـ 3000 عدة بالكامل!', 'celebrate');
-            }
-
-            if (newlyCompletedAny) {
-                saveState();
-                triggerConfetti(allDone);
-            }
-        }
-
-        function triggerConfetti(isGrandFinale = false) {
-            if (typeof confetti !== 'function') return;
-            const duration = isGrandFinale ? 3500 : 1800;
-            const end = Date.now() + duration;
-
-            (function frame() {
-                confetti({
-                    particleCount: isGrandFinale ? 7 : 4,
-                    angle: 60,
-                    spread: 55,
-                    origin: { x: 0 },
-                    colors: ['#10b981', '#0ea5e9', '#a855f7', '#fbbf24']
-                });
-                confetti({
-                    particleCount: isGrandFinale ? 7 : 4,
-                    angle: 120,
-                    spread: 55,
-                    origin: { x: 1 },
-                    colors: ['#10b981', '#0ea5e9', '#a855f7', '#fbbf24']
-                });
-
-                if (Date.now() < end) {
-                    requestAnimationFrame(frame);
-                }
-            }());
-        }
-
-        // --- Rendering Functions ---
-        function renderAll() {
-            renderDashboard();
-            renderExerciseCards();
-            renderWaterTracker();
-            renderWeeklyTable();
-            renderActivityLog();
-            const hasAnyEntry = appState.logs.length > 0 || appState.water.history.length > 0;
-            document.getElementById('undoBtn').disabled = !hasAnyEntry;
-            lucide.createIcons();
-        }
-
-        function renderDashboard() {
-            const totals = getTotalsByExercise();
-            const timeInfo = getChallengeTimeInfo();
-
-            const cappedSum = Math.min(totals.pushups, 1000) + Math.min(totals.pullups, 1000) + Math.min(totals.biceps, 1000);
-            const actualSum = totals.pushups + totals.pullups + totals.biceps;
-            const totalGoal = GOAL_PER_EXERCISE * 3;
-            
-            const overallPct = Math.min(Math.round((cappedSum / totalGoal) * 100), 100);
-            const remainingTotal = Math.max(totalGoal - cappedSum, 0);
-            const dailyNeeded = Math.ceil(remainingTotal / timeInfo.remainingDaysForMath);
-
-            const circle = document.getElementById('overallProgressCircle');
-            const circumference = 2 * Math.PI * 50;
-            const offset = circumference - (overallPct / 100) * circumference;
-            circle.style.strokeDashoffset = offset;
-
-            document.getElementById('overallPercentage').textContent = `${overallPct}%`;
-            document.getElementById('totalDoneAll').textContent = actualSum.toLocaleString('en-US');
-            document.getElementById('totalRemainingAll').textContent = remainingTotal.toLocaleString('en-US');
-            document.getElementById('dailyTargetAll').textContent = dailyNeeded.toLocaleString('en-US');
-            document.getElementById('startDateDisplay').textContent = timeInfo.startDateFormatted;
-
-            const daysTextEl = document.getElementById('daysRemainingText');
-            if (remainingTotal === 0) {
-                daysTextEl.textContent = 'تم تحقيق الهدف! 🏆';
-                daysTextEl.className = 'text-base sm:text-lg font-extrabold text-emerald-400 mt-0.5';
-            } else if (timeInfo.actualRemainingDays === 0) {
-                daysTextEl.textContent = 'اليوم الأخير! 🔥';
-                daysTextEl.className = 'text-base sm:text-lg font-extrabold text-rose-400 mt-0.5';
-            } else {
-                daysTextEl.textContent = `${timeInfo.actualRemainingDays} أيام متبقية`;
-                daysTextEl.className = 'text-base sm:text-lg font-extrabold text-amber-400 mt-0.5';
-            }
-        }
-
-        function renderExerciseCards() {
-            const container = document.getElementById('exercisesContainer');
-            const totals = getTotalsByExercise();
-            const timeInfo = getChallengeTimeInfo();
-
-            container.innerHTML = EXERCISES_META.map(ex => {
-                const done = totals[ex.id];
-                const remaining = Math.max(GOAL_PER_EXERCISE - done, 0);
-                const pct = Math.min(Math.round((done / GOAL_PER_EXERCISE) * 100), 100);
-                const dailyReq = Math.ceil(remaining / timeInfo.remainingDaysForMath);
-                const isCompleted = done >= GOAL_PER_EXERCISE;
-                const hasExLogs = appState.logs.some(l => l.exerciseId === ex.id);
-
-                return `
-                <div class="glass-card rounded-3xl p-5 border ${isCompleted ? 'border-emerald-400/60 shadow-lg shadow-emerald-500/10' : 'border-slate-800'} flex flex-col justify-between relative overflow-hidden transition-all">
-                    <!-- Subtle Header Gradient -->
-                    <div class="absolute inset-x-0 top-0 h-24 bg-gradient-to-b ${ex.bgGradient} pointer-events-none"></div>
-
-                    <div class="relative z-10">
-                        <!-- Card Top Header -->
-                        <div class="flex items-start justify-between mb-4">
-                            <div class="flex items-center gap-3">
-                                <div class="w-11 h-11 rounded-2xl bg-slate-900/90 border ${ex.borderClass} flex items-center justify-center shadow-inner">
-                                    <i data-lucide="${ex.icon}" class="w-6 h-6 ${ex.textClass}"></i>
-                                </div>
-                                <div>
-                                    <h3 class="text-lg font-extrabold text-white flex items-center gap-1.5">
-                                        ${ex.name}
-                                        ${isCompleted ? '<i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400"></i>' : ''}
-                                    </h3>
-                                    <span class="text-xs text-slate-400 font-medium">${ex.enName}</span>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <button onclick="undoExerciseAction('${ex.id}')" ${hasExLogs ? '' : 'disabled'} title="تراجع عن آخر إضافة" class="btn-press p-1.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 disabled:opacity-30 disabled:pointer-events-none text-slate-300 border border-slate-700/80 transition">
-                                    <i data-lucide="undo-2" class="w-4 h-4 text-amber-400"></i>
-                                </button>
-                                <span class="text-lg font-black ${ex.textClass}">${pct}%</span>
-                            </div>
-                        </div>
-
-                        <!-- Progress Bar -->
-                        <div class="w-full h-3.5 bg-slate-900 rounded-full overflow-hidden p-0.5 border border-slate-800 mb-4">
-                            <div class="h-full ${ex.barClass} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
-                        </div>
-
-                        <!-- Numbers Breakdown -->
-                        <div class="grid grid-cols-3 gap-2 bg-slate-900/60 rounded-2xl p-3 border border-slate-800/80 mb-5 text-center">
-                            <div>
-                                <div class="text-[11px] text-slate-400">المنجز</div>
-                                <div class="text-base font-black text-white">${done} <span class="text-[10px] font-normal text-slate-500">/1000</span></div>
-                            </div>
-                            <div class="border-x border-slate-800">
-                                <div class="text-[11px] text-slate-400">المتبقي</div>
-                                <div class="text-base font-black ${remaining === 0 ? 'text-emerald-400' : 'text-slate-200'}">${remaining}</div>
-                            </div>
-                            <div>
-                                <div class="text-[11px] text-slate-400">يومياً</div>
-                                <div class="text-base font-black ${ex.textClass}">${dailyReq}</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Quick Add Controls -->
-                    <div class="relative z-10 space-y-2.5">
-                        <div class="grid grid-cols-4 gap-1.5">
-                            ${[5, 10, 20, 50].map(num => `
-                                <button onclick="addReps('${ex.id}', ${num})" class="btn-press py-2.5 rounded-xl font-extrabold text-sm border transition ${ex.btnClass}">
-                                    +${num}
-                                </button>
-                            `).join('')}
-                        </div>
-
-                        <!-- Custom Number Input -->
-                        <div class="flex items-center gap-2">
-                            <input 
-                                type="number" 
-                                id="custom-input-${ex.id}" 
-                                placeholder="عدد مخصص..." 
-                                min="1" 
-                                max="1000"
-                                onkeydown="if(event.key === 'Enter') handleCustomAdd('${ex.id}')"
-                                class="w-full bg-slate-900/90 border border-slate-700/80 focus:border-slate-500 rounded-xl px-3 py-2.5 text-white placeholder-slate-500 focus:outline-none"
-                            >
-                            <button onclick="handleCustomAdd('${ex.id}')" class="btn-press shrink-0 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm border border-slate-700 transition flex items-center gap-1">
-                                <i data-lucide="plus" class="w-4 h-4"></i>
-                                <span>إضافة</span>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-                `;
-            }).join('');
-        }
-
-        function renderWeeklyTable() {
-            const tbody = document.getElementById('weeklyTableBody');
-            const matrix = getDailyMatrix();
-            const dayNames = ['اليوم الأول', 'اليوم الثاني', 'اليوم الثالث', 'اليوم الرابع', 'اليوم الخامس', 'اليوم السادس', 'اليوم السابع'];
-
-            tbody.innerHTML = matrix.map((dayData, idx) => {
-                const isSelected = idx === appState.selectedDayIndex;
-                return `
-                <tr onclick="changeSelectedDay(${idx})" class="cursor-pointer transition ${isSelected ? 'bg-emerald-500/10' : 'hover:bg-slate-800/40'}">
-                    <td class="py-3 px-3 font-bold flex items-center gap-2 ${isSelected ? 'text-emerald-400' : 'text-slate-200'}">
-                        <span class="w-2 h-2 rounded-full ${isSelected ? 'bg-emerald-400' : 'bg-slate-700'}"></span>
-                        ${dayNames[idx]}
-                    </td>
-                    <td class="py-3 px-3 font-semibold ${dayData.pushups > 0 ? 'text-white' : 'text-slate-600'}">${dayData.pushups}</td>
-                    <td class="py-3 px-3 font-semibold ${dayData.pullups > 0 ? 'text-white' : 'text-slate-600'}">${dayData.pullups}</td>
-                    <td class="py-3 px-3 font-semibold ${dayData.biceps > 0 ? 'text-white' : 'text-slate-600'}">${dayData.biceps}</td>
-                    <td class="py-3 px-3 font-black ${dayData.total > 0 ? 'text-amber-400' : 'text-slate-600'}">${dayData.total}</td>
-                    <td class="py-3 px-3 font-bold ${dayData.waterMl > 0 ? 'text-cyan-400' : 'text-slate-600'}">${dayData.waterMl} مل</td>
-                </tr>
-                `;
-            }).join('');
-        }
-
-        function renderActivityLog() {
-            const listEl = document.getElementById('activityLogList');
-            const countBadge = document.getElementById('logCountBadge');
-
-            // Merge exercise logs & water logs sorted by newest first
-            const combined = [
-                ...appState.logs.map(l => ({
-                    kind: 'exercise',
-                    id: l.id,
-                    exerciseId: l.exerciseId,
-                    amount: l.reps,
-                    dayIndex: l.dayIndex,
-                    timestamp: l.timestamp
-                })),
-                ...appState.water.history.map(w => ({
-                    kind: 'water',
-                    id: w.id,
-                    amount: w.ml,
-                    dayIndex: typeof w.dayIndex === 'number' ? w.dayIndex : appState.selectedDayIndex,
-                    timestamp: w.timestamp
-                }))
-            ].sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
-
-            countBadge.textContent = `${combined.length} إدخالات`;
-
-            if (combined.length === 0) {
-                listEl.innerHTML = `
-                    <div class="text-center py-8 text-slate-500 text-sm">
-                        لم تقم بتسجيل أي عدات أو ماء بعد. ابدأ الآن واضغط على أزرار الإضافة! 💪💧
-                    </div>
-                `;
-                return;
-            }
-
-            listEl.innerHTML = combined.slice(0, 35).map(item => {
-                const timeStr = new Date(item.timestamp).toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' });
-
-                if (item.kind === 'water') {
-                    return `
-                    <div class="flex items-center justify-between bg-slate-900/70 border border-cyan-500/20 rounded-2xl px-4 py-3">
-                        <div class="flex items-center gap-3">
-                            <span class="px-2.5 py-1 rounded-lg text-xs font-black bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">+${item.amount} مل</span>
-                            <div>
-                                <div class="text-sm font-bold text-white">شرب ماء 💧</div>
-                                <div class="text-[11px] text-slate-400">اليوم ${item.dayIndex + 1} • الساعة ${timeStr}</div>
-                            </div>
-                        </div>
-                        <button onclick="deleteWaterEntry('${item.id}')" title="حذف الإدخال" class="btn-press p-2 rounded-xl text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 transition">
-                            <i data-lucide="trash-2" class="w-4 h-4"></i>
-                        </button>
-                    </div>
-                    `;
-                }
-
-                const exMeta = EXERCISES_META.find(e => e.id === item.exerciseId) || EXERCISES_META[0];
-                return `
-                <div class="flex items-center justify-between bg-slate-900/70 border border-slate-800/80 rounded-2xl px-4 py-3">
-                    <div class="flex items-center gap-3">
-                        <span class="px-2.5 py-1 rounded-lg text-xs font-black ${exMeta.btnClass}">+${item.amount}</span>
-                        <div>
-                            <div class="text-sm font-bold text-white">${exMeta.name}</div>
-                            <div class="text-[11px] text-slate-400">اليوم ${item.dayIndex + 1} • الساعة ${timeStr}</div>
-                        </div>
-                    </div>
-                    <button onclick="deleteLogEntry('${item.id}')" title="حذف الإدخال" class="btn-press p-2 rounded-xl text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 transition">
-                        <i data-lucide="trash-2" class="w-4 h-4"></i>
-                    </button>
-                </div>
-                `;
-            }).join('');
-        }
-
-        // --- Toast Notification System ---
-        function showToast(message, type = 'info') {
-            const container = document.getElementById('toastContainer');
-            const toast = document.createElement('div');
-            
-            let bgClass = 'bg-slate-800 border-slate-700 text-white';
-            if (type === 'success') bgClass = 'bg-emerald-950/95 border-emerald-500/50 text-emerald-200';
-            if (type === 'error') bgClass = 'bg-rose-950/95 border-rose-500/50 text-rose-200';
-            if (type === 'celebrate') bgClass = 'bg-amber-950/95 border-amber-400 text-amber-200 shadow-lg shadow-amber-500/20';
-
-            toast.className = `${bgClass} border backdrop-blur-md px-4 py-3 rounded-2xl text-sm font-bold text-center shadow-xl transform transition-all duration-300 translate-y-4 opacity-0`;
-            toast.textContent = message;
-
-            container.appendChild(toast);
-
-            requestAnimationFrame(() => {
-                toast.classList.remove('translate-y-4', 'opacity-0');
-            });
-
-            setTimeout(() => {
-                toast.classList.add('opacity-0', 'translate-y-2');
-                setTimeout(() => toast.remove(), 300);
-            }, type === 'celebrate' ? 4000 : 2400);
-        }
-
-        // Start App
-        window.addEventListener('DOMContentLoaded', initApp);
-    </script>
+<body>
+<div class="wrap" id="app"></div>
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<div id="toast"></div>
+<script>
+const IC={
+book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17V21H20"/>',
+moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+dumbbell:'<path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/>',
+up:'<circle cx="12" cy="12" r="9"/><path d="M12 16V8M8.5 11.5 12 8l3.5 3.5"/>',
+drop:'<path d="M12 3s6 6.3 6 10.5A6 6 0 0 1 6 13.5C6 9.3 12 3 12 3z"/>',
+heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+run:'<circle cx="14" cy="4.5" r="1.8"/><path d="M8 21l3-6-2-3 3-3 3 3h3M9 9l-3 2"/>',
+star:'<path d="m12 3 2.8 6 6.2.7-4.6 4.300 1.400 6.500L12 17.200 6.200 20.500l1.400-6.500L3 9.700 9.200 9z"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+flame:'<path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 2.500 1.500 2C11 8 11 5.500 12 3z"/>',
+pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',
+trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',minus:'<path d="M5 12h14"/>',
+undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',
+check:'<path d="m5 12.500 4.500 4.500L19 7.500"/>',
+trophy:'<path d="M8 4h8v6a4 4 0 0 1-8 0zM8 6H4v2a4 4 0 0 0 4 4M16 6h4v2a4 4 0 0 1-4 4M12 14v4M8 21h8"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+refresh:'<path d="M20 11a8 8 0 0 0-14-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4l2-2M20 20v-5h-5"/>',
+bolt:'<path d="M13 3 5 14h6l-1 7 8-11h-6z"/>',
+sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500 19 19M5 19l1.500-1.500M17.500 6.500 19 5"/>',
+save:'<path d="M12 4v11M7.500 10.500 12 15l4.500-4.500M5 20h14"/>',
+chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+award:'<circle cx="12" cy="9" r="5"/><path d="m9 13-1.500 8L12 18.500l4.500 2.500L15 13"/>',
+share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.700 10.700 6.600-4M8.700 13.300l6.600 4"/>',
+leaf:'<path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 15z"/><path d="M5 19 13 11"/>',
+bike:'<circle cx="6" cy="16" r="3.500"/><circle cx="18" cy="16" r="3.500"/><path d="m6 16 4-8h5l3 8M10 8H8M13 12H8"/>',
+waves:'<path d="M3 8c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 14c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>',
+brain:'<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V4a3 3 0 0 0-3 0zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1"/>',
+cup:'<path d="M5 8h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h2a2 2 0 0 1 0 4h-2M8 3v2M12 3v2"/>',
+apple:'<path d="M12 7c-2-2-7-1-7 5 0 4 3 8 5 8 1 0 1.500-.5 2-.5s1 .5 2 .5c2 0 5-4 5-8 0-6-5-7-7-5zM12 7c0-2 1-3 3-4"/>',
+target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+code:'<path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/>',
+wallet:'<path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4zM4 7a2 2 0 0 1 2-2h11M16 14h2"/>',
+home:'<path d="M4 11 12 4l8 7v9H4zM10 20v-6h4v6"/>',
+smile:'<circle cx="12" cy="12" r="9"/><path d="M8 14a5 5 0 0 0 8 0M9 9.500v.5M15 9.500v.5"/>',
+eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+music:'<path d="M9 18V5l11-2v13"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/>',
+shield:'<path d="M12 3 5 6v6c0 4.500 3 7.500 7 9 4-1.500 7-4.500 7-9V6z"/>'};
+const COL=['#14a58f','#e0912a','#3b82f6','#e0556f','#8b6cf0','#d4a90f','#16a34a','#db2777','#ea580c','#0891b2','#65a30d','#64748b'];
+const LV=['مبتدئ','ملتزم','متحمس','ثابت','قوي','محترف','أسطورة'];
+const $=s=>document.getElementById(s);
+const ic=(n,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24">${IC[n]||IC.star}</svg>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>String(Math.round(n*100)/100);
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const parse=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const SK='routine_week_v1';
+let S=null,sel=0,E=null,mem=null;
+function load(){try{const r=localStorage.getItem(SK);if(r)return JSON.parse(r)}catch(e){}return mem}
+function save(){mem=S;try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2000)}
+function defaultTasks(w){return[
+{id:'t1',name:'تعلم اللغة الإنجليزية',kind:'check',scope:'day',target:1,unit:'',step:1,icon:'book',color:COL[2]},
+{id:'t2',name:'الصلوات الخمس',kind:'count',scope:'day',target:5,unit:'صلاة',step:1,icon:'moon',color:COL[0]},
+{id:'t3',name:'تمرين الضغط',kind:'count',scope:'week',target:1000,unit:'عدة',step:10,icon:'dumbbell',color:COL[1]},
+{id:'t4',name:'تمرين العقلة',kind:'count',scope:'week',target:1000,unit:'عدة',step:10,icon:'up',color:COL[4]},
+{id:'t5',name:'تمرين الباي سبس',kind:'count',scope:'week',target:1000,unit:'عدة',step:10,icon:'bolt',color:COL[3]},
+{id:'t6',name:'شرب الماء',kind:'count',scope:'day',target:Math.round(w*0.033*20)/20||3,unit:'لتر',step:0.25,icon:'drop',color:COL[2]}]}
+function newWeek(){return{start:key(new Date()),p:{},log:[]}}
+/* ---- math ---- */
+const val=(d,t)=>S.week.p[d+'_'+t.id]||0;
+const wk=t=>{let s=0;for(let d=0;d<7;d++)s+=val(d,t);return s};
+const fr=(d,t)=>t.scope==='day'?Math.min(val(d,t)/t.target,1):Math.min(val(d,t)/(t.target/7),1);
+const tpct=t=>t.scope==='day'?[0,1,2,3,4,5,6].reduce((a,d)=>a+fr(d,t),0)/7:Math.min(wk(t)/t.target,1);
+const wpct=()=>S.tasks.length?Math.round(S.tasks.reduce((a,t)=>a+tpct(t),0)/S.tasks.length*100):0;
+const dpct=d=>S.tasks.length?Math.round(S.tasks.reduce((a,t)=>a+fr(d,t),0)/S.tasks.length*100):0;
+function elapsed(){const a=parse(S.week.start),b=new Date();b.setHours(0,0,0,0);return Math.round((b-a)/864e5)}
+const todayIdx=()=>Math.min(Math.max(elapsed(),0),6);
+function xp(){return S.history.reduce((a,h)=>a+h.pct,0)+wpct()}
+/* ---- actions ---- */
+function setVal(t,v){const k=sel+'_'+t.id;const prev=val(sel,t);v=Math.max(0,Math.round(v*100)/100);S.week.p[k]=v;S.week.log.push({k,prev});if(S.week.log.length>60)S.week.log.shift();
+ const was=S.week._d||(S.week._d={});if(fr(sel,t)>=1&&!was[k]){was[k]=1;toast('أنجزت: '+t.name)}if(fr(sel,t)<1)delete was[k];save();render()}
+function add(id,dl){const t=S.tasks.find(x=>x.id===id);setVal(t,val(sel,t)+dl)}
+function addCustom(id){const i=$('c_'+id);const v=parseFloat(i.value);if(!v||v<=0){toast('أدخل رقماً أكبر من صفر');return}add(id,v)}
+function toggle(id){const t=S.tasks.find(x=>x.id===id);setVal(t,val(sel,t)>=1?0:1)}
+function undo(){const l=S.week.log.pop();if(!l)return;S.week.p[l.k]=l.prev;save();render()}
+function pickDay(i){sel=i;render()}
+/* ---- render ---- */
+function render(){
+ if(!S){return onboard()}
+ const p=S.profile,pc=wpct(),el=elapsed(),X=xp(),lv=Math.floor(X/120),best=Math.max(pc,...S.history.map(h=>h.pct));
+ const C=2*Math.PI*54,days=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع'];
+ const dnames=[...Array(7)].map((_,i)=>{const d=parse(S.week.start);d.setDate(d.getDate()+i);return d.toLocaleDateString('ar-u-ca-gregory-nu-latn',{weekday:'short'})});
+ const done=S.tasks.filter(t=>tpct(t)>=1).length;const st=streakNow(),msg=dayMsg();
+ let h=`<div class="row sp" style="margin-bottom:12px"><div><h1>أهلاً ${esc(p.name)}</h1><div class="mu">هدفك: ${esc(p.goal||'لم يحدد')}</div></div>
+ <div class="row"><button class="btn ib" onclick="toggleTheme()" aria-label="تبديل المظهر">${ic('sun')}</button><button class="btn ib" onclick="backupModal()" aria-label="نسخة احتياطية">${ic('save')}</button><button class="btn ib" onclick="undo()" ${S.week.log.length?'':'disabled'} aria-label="تراجع">${ic('undo')}</button><button class="btn ib" onclick="profileModal()" aria-label="الملف الشخصي">${ic('user')}</button></div></div>`;
+ if(el>=7)h+=`<div class="card banner row sp"><div><h3>انتهى أسبوعك</h3><div class="mu">احفظ نتيجتك وابدأ أسبوعاً جديداً.</div></div><button class="btn pr" onclick="weekModal()">أسبوع جديد</button></div>`;
+ h+=`<div class="card hero"><div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="none" stroke="var(--sf2)" stroke-width="11"/><circle cx="60" cy="60" r="54" fill="none" stroke="var(--ac)" stroke-width="11" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pc/100)}" style="transition:stroke-dashoffset .6s"/></svg><b>${pc}%<small>إنجاز الأسبوع</small></b></div>
+ <div style="flex:1;width:100%"><div class="grid2"><div class="stat"><b>${Math.min(el+1,7)}/7</b><span class="mu">اليوم</span></div><div class="stat"><b>${done}/${S.tasks.length}</b><span class="mu">مهام مكتملة</span></div><div class="stat"><b>${st}</b><span class="mu">أيام متتالية</span></div><div class="stat"><b>${best}%</b><span class="mu">أفضل أسبوع</span></div></div><div class="mu" style="margin-top:10px">${msg}</div><button class="btn" style="margin-top:10px" onclick="shareModal()">${ic('share')}شارك إنجازك</button>
+ <div class="row sp" style="margin-top:12px"><span class="row" style="color:var(--ac2);font-weight:800">${ic('flame')}المستوى ${lv+1} - ${LV[Math.min(lv,LV.length-1)]}</span><span class="mu">${Math.round(X%120)}/120</span></div>
+ <div class="track"><i style="width:${X%120/120*100}%;background:var(--ac2)"></i></div></div></div>`;
+ h+=`<div class="days">${[...Array(7)].map((_,i)=>{const q=dpct(i);return`<button class="day ${i===sel?'on':''} ${i===todayIdx()&&el<7?'today':''}" onclick="pickDay(${i})" aria-label="اليوم ${days[i]}"><span>${dnames[i]}</span><div class="bar"><i style="height:${q}%"></i></div><small>${q}%</small></button>`}).join('')}</div>`;
+ h+=`<div class="row sp" style="margin:4px 2px 10px"><h2>مهام اليوم ${days[sel]}</h2><button class="btn" onclick="taskModal()">${ic('plus')}مهمة جديدة</button></div>`;
+ if(!S.tasks.length)h+=`<div class="card mu" style="text-align:center">لا توجد مهام. اضغط مهمة جديدة لإضافة أول مهمة.</div>`;
+ h+=S.tasks.map(t=>{const v=val(sel,t),f=fr(sel,t),w=wk(t),tp=tpct(t);
+  let body='';
+  if(t.kind==='check'){body=`<div class="mu">تم هذا الأسبوع: ${[0,1,2,3,4,5,6].filter(d=>val(d,t)>=1).length} من 7 أيام</div><div class="track"><i style="width:${tp*100}%;background:${t.color}"></i></div>`}
+  else{const main=t.scope==='day'?`${fmt(v)} / ${fmt(t.target)} ${esc(t.unit)}`:`${fmt(w)} / ${fmt(t.target)} ${esc(t.unit)}`;
+   const sub=t.scope==='day'?`معدل الأسبوع ${Math.round(tp*100)}%`:`اليوم ${fmt(v)} من ${fmt(t.target/7)} ${esc(t.unit)} (وتيرة يومية)`;
+   body=`<div class="row sp"><b>${main}</b><span class="pill">${Math.round((t.scope==='day'?f:tp)*100)}%</span></div><div class="track"><i style="width:${(t.scope==='day'?f:tp)*100}%;background:${t.color}"></i></div><div class="mu">${sub}</div>
+   <div class="ctl"><button class="btn ib" onclick="add('${t.id}',-${t.step})" aria-label="إنقاص">${ic('minus')}</button><button class="btn" onclick="add('${t.id}',${t.step})">+${fmt(t.step)}</button><button class="btn" onclick="add('${t.id}',${t.step*2})">+${fmt(t.step*2)}</button><input id="c_${t.id}" type="number" step="any" min="0" placeholder="رقم مخصص" onkeydown="if(event.key==='Enter')addCustom('${t.id}')"><button class="btn ib" onclick="addCustom('${t.id}')" aria-label="إضافة">${ic('plus')}</button></div>`}
+  return`<div class="card"><div class="task"><div class="tic" style="background:${t.color}">${ic(t.icon)}</div><div style="flex:1;min-width:0"><div class="row sp"><h3>${esc(t.name)}</h3><div class="row">${t.kind==='check'?`<button class="chk ${v>=1?'on':''}" style="${v>=1?'background:'+t.color:''}" onclick="toggle('${t.id}')" aria-label="تم">${ic('check')}</button>`:''}<button class="btn ib" style="width:32px;height:32px" onclick="taskModal('${t.id}')" aria-label="تعديل">${ic('pen')}</button></div></div>${body}</div></div></div>`}).join('');
+ h+=`<div class="card"><div class="row sp"><h2>أسابيعك السابقة</h2><button class="btn" onclick="weekModal()">${ic('refresh')}أسبوع جديد</button></div><div style="margin-top:8px">`;
+ h+=S.history.length?[...S.history].reverse().map((w,i)=>{const isb=w.pct===best&&w.pct>0;return`<div class="hist"><span style="color:${isb?'var(--ac2)':'var(--mu)'}">${ic(isb?'trophy':'clock')}</span><div style="flex:1"><b>${w.start}</b><div class="track" style="margin:4px 0 0"><i style="width:${w.pct}%;background:${isb?'var(--ac2)':'var(--ac)'}"></i></div></div><b>${w.pct}%</b></div>`}).join(''):`<div class="mu">لا يوجد أسابيع محفوظة بعد. عند بدء أسبوع جديد تُحفظ نتيجة هذا الأسبوع هنا.</div>`;
+ h+=`</div></div>`;
+ h=h.replace(/<div class="card"><div class="row sp"><h2>أسابيعك السابقة/,m=>extras()+m);$('app').innerHTML=h;
+}
+/* ---- onboarding / profile ---- */
+function profileForm(p){return`<label>الاسم</label><input id="f_name" value="${esc(p.name||'')}" autocomplete="off">
+<div class="grid3"><div><label>العمر</label><input id="f_age" type="number" inputmode="numeric" value="${p.age||''}"></div><div><label>الوزن (كجم)</label><input id="f_w" type="number" inputmode="decimal" value="${p.weight||''}"></div><div><label>الطول (سم)</label><input id="f_h" type="number" inputmode="numeric" value="${p.height||''}"></div></div>
+<label>هدفك</label><input id="f_goal" value="${esc(p.goal||'')}" placeholder="مثال: بناء جسم قوي وانضباط يومي">`}
+function readProfile(){const g=i=>$(i).value.trim();const n=g('f_name');if(!n){toast('اكتب اسمك أولاً');return null}return{name:n,age:+g('f_age')||0,weight:+g('f_w')||0,height:+g('f_h')||0,goal:g('f_goal')}}
+function onboard(){$('app').innerHTML=`<div class="ob"><div class="row" style="margin-bottom:6px;color:var(--ac)">${ic('flame')}<h1>روتيني الأسبوعي</h1></div><p class="mu" style="margin:0 0 10px">أخبرنا عنك لنبني لك أسبوعاً منظماً، وبعدها تضيف أي مهمة تريدها.</p><div class="card">${profileForm({})}<button class="btn pr" style="width:100%;margin-top:16px" onclick="startApp()">ابدأ الأسبوع</button></div></div>`}
+function startApp(){const p=readProfile();if(!p)return;S={profile:p,tasks:defaultTasks(p.weight),week:newWeek(),history:[],weights:p.weight?[{k:key(new Date()),w:p.weight}]:[],earned:{}};sel=0;save();render()}
+function profileModal(){const p=S.profile;const bmi=p.weight&&p.height?(p.weight/Math.pow(p.height/100,2)).toFixed(1):'-';
+ open(`<h2 style="margin-bottom:4px">ملفك الشخصي</h2><div class="mu">مؤشر كتلة الجسم ${bmi} - الماء المقترح ${p.weight?fmt(p.weight*0.033):'-'} لتر يومياً</div>${profileForm(p)}<div class="row" style="margin-top:16px"><button class="btn pr" style="flex:1" onclick="saveProfile()">حفظ</button><button class="btn" onclick="closeM()">إغلاق</button></div>`)}
+function saveProfile(){const p=readProfile();if(!p)return;S.profile=p;save();closeM();render()}
+/* ---- week ---- */
+function weekModal(){open(`<h2>بدء أسبوع جديد</h2><p class="mu">ستُحفظ نتيجة هذا الأسبوع (${wpct()}%) في السجل، وتبقى مهامك كما هي مع تصفير الأرقام.</p><div class="row"><button class="btn pr" style="flex:1" onclick="newWk()">احفظ وابدأ</button><button class="btn" onclick="closeM()">إلغاء</button></div>`)}
+function newWk(){S.carry=streakNow();S.history.push({start:S.week.start,pct:wpct(),tasks:Object.fromEntries(S.tasks.map(t=>[t.id,Math.round(tpct(t)*100)]))});S.week=newWeek();sel=0;save();closeM();render();toast('بدأ أسبوع جديد')}
+/* ---- task editor ---- */
+function taskModal(id){const t=id?S.tasks.find(x=>x.id===id):null;E=t?{...t}:{id:'t'+Date.now().toString(36),name:'',kind:'check',scope:'day',target:1,unit:'',step:1,icon:'star',color:COL[0],isNew:true};drawTask()}
+function syncE(){const g=i=>$(i);if(!g('e_name'))return;E.name=g('e_name').value;if(E.kind==='count'){E.target=parseFloat(g('e_target').value)||E.target;E.unit=g('e_unit').value;E.step=parseFloat(g('e_step').value)||E.step}}
+function setE(k,v){syncE();E[k]=v;if(k==='kind'&&v==='check'){E.scope='day';E.target=1}if(k==='kind'&&v==='count'&&E.target===1){E.target=5}drawTask()}
+function drawTask(){open(`<h2 style="margin-bottom:6px">${E.isNew?'مهمة جديدة':'تعديل المهمة'}</h2>
+<label>اسم المهمة</label><input id="e_name" value="${esc(E.name)}" placeholder="مثال: قراءة 20 صفحة">
+<label>نوع المهمة</label><div class="seg"><button class="${E.kind==='check'?'on':''}" onclick="setE('kind','check')">إنجاز (تم / لم يتم)</button><button class="${E.kind==='count'?'on':''}" onclick="setE('kind','count')">عدّاد بكمية</button></div>
+${E.kind==='count'?`<label>الهدف يُحسب</label><div class="seg"><button class="${E.scope==='day'?'on':''}" onclick="setE('scope','day')">كل يوم</button><button class="${E.scope==='week'?'on':''}" onclick="setE('scope','week')">لكل الأسبوع</button></div>
+<div class="grid3"><div><label>الهدف</label><input id="e_target" type="number" step="any" value="${E.target}"></div><div><label>الوحدة</label><input id="e_unit" value="${esc(E.unit)}" placeholder="لتر"></div><div><label>خطوة الزر</label><input id="e_step" type="number" step="any" value="${E.step}"></div></div>`:''}
+<label>الأيقونة</label><div class="pick">${Object.keys(IC).filter(k=>!['plus','minus','undo','check','trash','pen','refresh','user','trophy','sun','save','chart','award','share'].includes(k)).map(k=>`<button class="${E.icon===k?'on':''}" onclick="setE('icon','${k}')" aria-label="${k}">${ic(k)}</button>`).join('')}</div>
+<label>اللون</label><div class="pick">${COL.map(c=>`<button class="sw ${E.color===c?'on':''}" style="background:${c}" onclick="setE('color','${c}')" aria-label="لون"></button>`).join('')}<input type="color" value="${/^#[0-9a-f]{6}$/i.test(E.color)?E.color:'#14a58f'}" onchange="setE('color',this.value)" style="width:42px;height:34px;padding:2px" aria-label="لون مخصص"></div>
+<div class="row" style="margin-top:18px"><button class="btn pr" style="flex:1" onclick="saveTask()">حفظ</button>${E.isNew?'':`<button class="btn ib" style="color:var(--rd)" onclick="delTask()" aria-label="حذف">${ic('trash')}</button>`}<button class="btn" onclick="closeM()">إلغاء</button></div>`)}
+function saveTask(){syncE();if(!E.name.trim()){toast('اكتب اسم المهمة');return}const t={...E,name:E.name.trim()};delete t.isNew;
+ const i=S.tasks.findIndex(x=>x.id===t.id);if(i>=0)S.tasks[i]=t;else S.tasks.push(t);save();closeM();render()}
+function delTask(){S.tasks=S.tasks.filter(x=>x.id!==E.id);save();closeM();render()}
+/* ---- streak, badges, extras ---- */
+const OK=70;
+function streakNow(){let e=todayIdx();if(elapsed()<7&&dpct(e)<OK)e--;let n=0;for(let d=e;d>=0&&dpct(d)>=OK;d--)n++;if(n===e+1)n+=S.carry||0;if(n>(S.bestStreak||0))S.bestStreak=n;return n}
+function dayMsg(){const q=dpct(sel);return q>=100?'أنجزت كل مهام هذا اليوم. أحسنت.':q>=70?'قريب جداً، بقيت خطوات بسيطة.':q>=40?'وصلت لنصف الطريق، واصل.':q>0?'بداية جيدة، أضف مهمة أخرى.':'ابدأ بأسهل مهمة الآن.'}
+function badges(){const hs=S.history,bs=S.bestStreak||0;return[
+['w100','أسبوع كامل','trophy',wpct()>=100||hs.some(h=>h.pct>=100)],
+['k','ألف عدة','dumbbell',S.tasks.some(t=>t.scope==='week'&&t.target>=1000&&wk(t)>=1000)],
+['wat','أسبوع ماء','drop',S.tasks.some(t=>t.unit==='لتر'&&[0,1,2,3,4,5,6].every(d=>fr(d,t)>=1))],
+['s3','3 أيام متتالية','flame',bs>=3],['s7','7 أيام متتالية','bolt',bs>=7],['fin','أنهيت أسبوعاً','award',hs.length>0],
+['s14','14 يوماً متتالياً','shield',bs>=14],['w80','أسبوع فوق 80%','award',wpct()>=80||hs.some(h=>h.pct>=80)],
+['wk3','3 أسابيع','clock',hs.length>=3],['wk5','5 أسابيع','star',hs.length>=5],
+['lv3','المستوى 3','bolt',xp()>=240],['lv5','المستوى 5','trophy',xp()>=480],
+['one','مهمة مكتملة','target',S.tasks.some(t=>tpct(t)>=1)],['all','كل المهام','check',S.tasks.length>2&&S.tasks.every(t=>tpct(t)>=1)],
+['day','يوم كامل','sun',S.tasks.length>0&&[0,1,2,3,4,5,6].some(d=>dpct(d)>=100)],
+['w3','ماء 3 أيام','drop',[0,1,2,3,4,5,6].filter(d=>S.tasks.some(t=>t.unit==='لتر'&&fr(d,t)>=1)).length>=3],
+['wt','وزن 3 مرات','chart',S.weights.length>=3],['own','مهمتك الخاصة','brain',S.tasks.some(t=>!/^t[1-6]$/.test(t.id))]]}
+function extras(){
+ let h='';badges().forEach(b=>{if(b[3])S.earned[b[0]]=1});save();
+ const prev=S.history[S.history.length-1];
+ if(prev&&prev.tasks){h+=`<div class="card"><h2 style="margin-bottom:6px">مقارنة بالأسبوع السابق</h2>`+S.tasks.map(t=>{const a=Math.round(tpct(t)*100),b=prev.tasks[t.id];if(b===undefined)return'';const d=a-b;return`<div class="hist"><span style="flex:1">${esc(t.name)}</span><span class="mu">${b}%</span><b>${a}%</b><span style="min-width:46px;text-align:left;font-weight:800;color:${d>=0?'var(--ac)':'var(--rd)'}">${d>0?'+':''}${d}</span></div>`}).join('')+`</div>`}
+ const W=S.weights;let ch='',d=0;
+ if(W.length){d=W[W.length-1].w-W[0].w}
+ if(W.length>1){const v=W.map(x=>x.w),mn=Math.min(...v),r=Math.max(...v)-mn||1;const pts=W.map((x,i)=>[290-i*(280/(W.length-1)),80-(x.w-mn)/r*60]);ch=`<svg viewBox="0 0 300 90" style="width:100%;height:110px;margin-top:8px"><polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="var(--ac)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="var(--ac2)"/>`).join('')}</svg>`}
+ h+=`<div class="card"><div class="row sp"><h2>وزنك</h2>${W.length?`<span class="pill">${fmt(W[W.length-1].w)} كجم (${d>0?'+':''}${fmt(d)})</span>`:''}</div>${ch}<div class="ctl"><input id="wi" type="number" step="any" style="width:auto;flex:1" placeholder="وزنك اليوم بالكجم"><button class="btn pr" onclick="addW()">${ic('plus')}تسجيل</button></div></div>`;
+ h+=`<div class="card"><h2 style="margin-bottom:10px">أوسمتك (${badges().filter(b=>S.earned[b[0]]).length}/${badges().length})</h2><div class="grid3">${badges().map(b=>`<div class="bd ${S.earned[b[0]]?'on':''}"><div class="bi">${ic(b[2])}</div>${b[1]}</div>`).join('')}</div></div>`;
+ return h}
+function addW(){const v=parseFloat($('wi').value);if(!v||v<20||v>400){toast('أدخل وزناً صحيحاً');return}const k=key(new Date()),W=S.weights,i=W.findIndex(x=>x.k===k);if(i>=0)W[i].w=v;else W.push({k,w:v});S.profile.weight=v;save();render();toast('تم تسجيل الوزن')}
+function toggleTheme(){const r=document.documentElement,dk=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=dk?'light':'dark';S.theme=r.dataset.theme;save()}
+function enc(){return btoa(unescape(encodeURIComponent(JSON.stringify(S))))}
+function backupModal(){open(`<h2 style="margin-bottom:4px">نسخة احتياطية</h2><div class="mu">انسخ الكود واحفظه في ملاحظاتك. لاستعادة بياناتك الصقه في المربع الثاني.</div><label>كود بياناتك</label><textarea id="bk" readonly dir="ltr" rows="3">${enc()}</textarea><button class="btn" style="margin-top:8px" onclick="copyBk()">${ic('save')}نسخ الكود</button><label>استعادة من كود</label><textarea id="rs" dir="ltr" rows="3" placeholder="الصق الكود هنا"></textarea><div class="row" style="margin-top:12px"><button class="btn pr" style="flex:1" onclick="restoreBk()">استعادة</button><button class="btn" onclick="closeM()">إغلاق</button></div>`)}
+function copyBk(){const t=$('bk');t.select();t.setSelectionRange(0,999999);let ok=false;try{ok=document.execCommand('copy')}catch(e){}toast(ok?'تم نسخ الكود':'حدد الكود وانسخه يدوياً')}
+function restoreBk(){try{const o=JSON.parse(decodeURIComponent(escape(atob($('rs').value.trim()))));if(!o.profile||!o.tasks||!o.week)throw 0;o.weights=o.weights||[];o.earned=o.earned||{};o.history=o.history||[];o.week.log=o.week.log||[];S=o;save();if(S.theme)document.documentElement.dataset.theme=S.theme;closeM();sel=todayIdx();render();toast('تمت الاستعادة')}catch(e){toast('الكود غير صحيح')}}
+/* ---- share ---- */
+function shareText(){const p=S.profile,lv=Math.floor(xp()/120);const L=['إنجازاتي في روتيني الأسبوعي',`${p.name} - المستوى ${lv+1} (${LV[Math.min(lv,LV.length-1)]})`,`إنجاز الأسبوع: ${wpct()}%`,`أيام متتالية: ${streakNow()}`,''];S.tasks.forEach(t=>L.push(`- ${t.name}: ${Math.round(tpct(t)*100)}%`));const b=badges().filter(x=>S.earned[x[0]]).map(x=>x[1]);if(b.length)L.push('',`الأوسمة: ${b.join('، ')}`);return L.join('\n')}
+function shareModal(){open(`<h2 style="margin-bottom:4px">شارك إنجازك</h2><div class="mu">يمكنك تعديل النص قبل إرساله لأي شخص.</div><textarea id="sh" rows="10" style="margin-top:10px">${esc(shareText())}</textarea><div class="row" style="margin-top:12px"><button class="btn pr" style="flex:1" onclick="doShare()">${ic('share')}مشاركة</button><button class="btn" onclick="copyEl('sh')">نسخ</button><button class="btn" onclick="closeM()">إغلاق</button></div>`)}
+function copyEl(id){const t=$(id);t.select();t.setSelectionRange(0,999999);let ok=false;try{ok=document.execCommand('copy')}catch(e){}toast(ok?'تم النسخ':'حدد النص وانسخه يدوياً')}
+function doShare(){const t=$('sh').value;if(navigator.share){navigator.share({text:t}).catch(e=>{if(!e||e.name!=='AbortError')copyEl('sh')})}else copyEl('sh')}
+/* ---- modal ---- */
+function open(h){$('sheet').innerHTML=h;$('modal').classList.add('show')}
+function closeM(){$('modal').classList.remove('show')}
+$('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeM()});
+S=load();if(S){S.week.log=S.week.log||[];S.weights=S.weights||[];S.earned=S.earned||{};if(S.theme)document.documentElement.dataset.theme=S.theme}
+sel=S?todayIdx():0;render();
+</script>
 </body>
 </html>
